@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#F2ECE0"/>
+  <!-- price tag, tilted like the SOLD stamp -->
+  <g transform="rotate(-12 256 256)">
+    <path d="M176 132h122a26 26 0 0 1 18.4 7.6l86 86a26 26 0 0 1 0 36.8l-118 118a26 26 0 0 1-36.8 0l-86-86A26 26 0 0 1 154 276V154a22 22 0 0 1 22-22z"
+          fill="#5E8B7E"/>
+    <circle cx="212" cy="190" r="24" fill="#F2ECE0"/>
+    <circle cx="212" cy="190" r="10" fill="#5E8B7E"/>
+  </g>
+  <!-- hot pink pop: the thing that sold -->
+  <circle cx="356" cy="368" r="52" fill="#FF4E8B"/>
+  <path d="M356 344v48M332 368h48" stroke="#F2ECE0" stroke-width="15" stroke-linecap="round"/>
+</svg>
