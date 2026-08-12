@@ -1,0 +1,51 @@
+# Publishes the Sundry app (the `app/` folder) to GitHub Pages.
+#
+# One-time setup, in the browser:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+# After that this runs itself on every push that touches app/.
+
+name: Deploy Sundry to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/deploy-app.yml'
+  workflow_dispatch:        # lets you deploy by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; let a newer one finish rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sanity-check the app folder
+        # A silent 404 on Pages is miserable to debug, so fail loudly here instead.
+        run: |
+          test -f app/index.html || { echo "::error::app/index.html is missing"; exit 1; }
+          test -f app/js/main.js || { echo "::error::app/js/main.js is missing"; exit 1; }
+          echo "Publishing $(find app -type f | wc -l) files"
+
+      - uses: actions/configure-pages@v5
+
+      - name: Upload the app folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./app
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
